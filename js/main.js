@@ -1,6 +1,7 @@
 const inputEle = document.getElementById("inputWord");
 const outputEle = document.getElementById("resultBox");
 const eleModeSelect = document.getElementById('modeSelect');
+const eleSlider = document.getElementById('wideSlider');
 const converter = OpenCC.Converter({ from: 'tw', to: 't' }); //cn,hk
 
 let csvMapDict=new Map();
@@ -132,3 +133,8 @@ modeList.forEach((e)=>{
 
 inputEle.addEventListener("keydown",function(e){if (e.key==="Enter" && !e.isComposing){convert();}});
 document.getElementById('convertBtn').addEventListener("click",convert);
+
+eleSlider.addEventListener("input",function(e){
+    const newW = e.target.value;
+    outputEle.style.setProperty('--min-col-width',`${newW}px`);
+});

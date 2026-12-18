@@ -8,6 +8,7 @@
     0% {background-color: white;}
     0% {background-color: green;}
 }
+
 .flash{
     animation: flash 0.5s ease;
 }
@@ -154,8 +155,9 @@ input:focus {
 }
 
 .boxes{
+    --min-col-width: 60px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(var(--min-col-width), 1fr));
     grid-auto-rows: 90px;
     row-gap: 0px;
     text-align: center;
