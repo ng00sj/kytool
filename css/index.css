@@ -113,7 +113,7 @@ button:hover{
     background-color: rgb(195, 192, 161);
 }
 
-input {
+.textInput {
     border: none;
     border-radius: 25px;
     padding: 5px 10px;
@@ -127,11 +127,11 @@ input {
     max-width: 800px;
 }
 
-input::placeholder {
+.textInput::placeholder {
     color: gray;
 }
 
-input:focus {
+.textInput:focus {
     border: none;
 }
 
@@ -250,4 +250,25 @@ input:focus {
     text-align: center;
     height: auto;
     min-height: 0px;
+}
+
+.group-ver{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 800px;
+    border: 2px solid rgb(195, 192, 161);
+    border-radius: 25px;
+    font-size: 20px;
+    margin: 5px;
+    padding: 5px 10px;
+    boxsizing: border-box;
+}
+
+.box-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
 }

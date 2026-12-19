@@ -2,6 +2,7 @@ const inputEle = document.getElementById("inputWord");
 const outputEle = document.getElementById("resultBox");
 const eleModeSelect = document.getElementById('modeSelect');
 const eleSlider = document.getElementById('wideSlider');
+const eleExampleCheckbox = document.getElementById('exampleCheckbox');
 const converter = OpenCC.Converter({ from: 'tw', to: 't' }); //cn,hk
 
 let csvMapDict=new Map();
@@ -95,9 +96,8 @@ function getWord(number){
     }
 }
 
-function convert(){
+function convert(words){
     outputEle.replaceChildren();
-    const words = inputEle.value.trim();
     for (const word of words){
         const wordDiv = document.createElement('div');
         const wordText = document.createElement('text');
@@ -125,6 +125,13 @@ function convert(){
     }
 }
 
+const exampleWords = "春夏秋冬梅蘭竹菊東南西北上下左右零一二三四五六七八九十百千萬億兆京垓秭穰溝澗正載極分釐毛糸忽微纖沙塵埃渺漠甲乙丙丁戊己庚辛壬癸子丑寅卯辰已午未申酉戌亥鼠牛虎兔龍蛇馬羊猴雞狗豬仁義禮智信溫良恭儉讓忠孝廉恥勇金木水火土陰陽乾兌離震巽坎艮坤天地雷風水火山澤心肝脾肺腎大腸小腸胃膀胱三焦膽眼耳鼻舌身意宮商角徵羽平上去入";
+
+function convert_input(){
+    convert(eleExampleCheckbox.checked?exampleWords:inputEle.value.trim());
+    document.getElementById('adjustBox').style.visibility = 'visible';
+}
+
 modeList=["音韻地位","拼音"];
 modeList.forEach((e)=>{
     const wordO = new Option(e.trim(), e.trim());
@@ -132,9 +139,11 @@ modeList.forEach((e)=>{
 });
 
 inputEle.addEventListener("keydown",function(e){if (e.key==="Enter" && !e.isComposing){convert();}});
-document.getElementById('convertBtn').addEventListener("click",convert);
+document.getElementById('convertBtn').addEventListener("click",convert_input);
+
 
 eleSlider.addEventListener("input",function(e){
     const newW = e.target.value;
     outputEle.style.setProperty('--min-col-width',`${newW}px`);
 });
+document.getElementById('adjustBox').style.visibility = 'hidden';

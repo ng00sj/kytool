@@ -12,11 +12,24 @@
     </head>
     <body>
         <h1>廣韻標音工具 1.0.0</h1>
-        <input id="inputWord" type="text" placeholder="題字"></input>
-        <select id="modeSelect"></select>
-        <button id="convertBtn">轉換</button>
-        <p>字寬調整：</p>
-        <input id="wideSlider" type="range" min="40" max="80" value="60" step="1">
+        <input id="inputWord" type="text" class="textInput" placeholder="於此題字"></input>
+        <div class="group-ver">
+          <div class="box-item">
+            <span>標音模式：</span>
+            <select id="modeSelect"></select>
+          </div>
+          <div class="box-item">
+            <span>使用範例：</span>
+            <input id="exampleCheckbox" type="checkbox" value="使用範例文字">
+          </div>
+        </div>
+        <button id="convertBtn">標音</button>
+        <div class="group-ver" id="adjustBox">
+          <div class="box-item">
+            <span>字寬調整：</span>
+            <input id="wideSlider" type="range" min="40" max="80" value="60" step="1">
+          </div>
+        </div>
         <div id="resultBox" class="boxes"></div>
         <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
         <script src="js/main.js"></script>
