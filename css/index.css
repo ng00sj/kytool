@@ -258,12 +258,15 @@ button:hover{
     gap: 10px;
     width: 100%;
     max-width: 800px;
-    border: 2px solid rgb(195, 192, 161);
     border-radius: 25px;
     font-size: 20px;
     margin: 5px;
     padding: 5px 10px;
     boxsizing: border-box;
+}
+
+.group-ver.border{
+    border: 2px solid rgb(195, 192, 161);
 }
 
 .box-item{
