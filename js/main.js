@@ -138,7 +138,7 @@ modeList.forEach((e)=>{
     eleModeSelect.add(wordO);
 });
 
-inputEle.addEventListener("keydown",function(e){if (e.key==="Enter" && !e.isComposing){convert();}});
+inputEle.addEventListener("keydown",function(e){if (e.key==="Enter" && !e.isComposing){convert_input();}});
 document.getElementById('convertBtn').addEventListener("click",convert_input);
 
 
